@@ -1,0 +1,48 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  overflow-x: hidden;
+}
+.app {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.app > :not(.navbar) {
+  min-height: 0;
+}
+.editor {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  overflow: hidden;
+  background: #101820;
+}
+.scene {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  grid-column: 1;
+  grid-row: 1;
+}
+.scene canvas {
+  display: block;
+}
+.scene > div {
+  height: 100%;
+  cursor: grab;
+}
+.scene > div:active {
+  cursor: grabbing;
+}
+@media (max-width: 700px) {
+  .editor {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(180px, 1fr) minmax(0, 45%);
+  }
+}

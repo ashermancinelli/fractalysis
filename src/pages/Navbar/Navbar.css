@@ -1,7 +1,108 @@
 .navbar {
-  background-color: #293742;
+  flex: none;
+  position: relative;
+  z-index: 10;
+  background: #f4f6f8;
 }
-
 .navbar a {
   text-decoration: none;
+}
+.navbar > .ui.menu {
+  margin: 0;
+  border-radius: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+.navbar > .ui.menu > .ui.menu {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  flex-wrap: wrap;
+  box-shadow: none;
+}
+.navbar .ui.menu .item {
+  padding: 10px 12px;
+}
+.navbar .ui.menu .item > button {
+  white-space: nowrap;
+}
+.navbar button {
+  min-height: 40px;
+  padding: 8px;
+  border-radius: 4px;
+}
+.navbar button:hover {
+  background: #edf2f7 !important;
+}
+.navbar button:focus-visible {
+  outline: 2px solid #2185d0;
+  outline-offset: 2px;
+}
+.navbar button > i.icon {
+  font-size: 20px !important;
+  vertical-align: middle;
+  height: auto;
+}
+.navbar .editor-help {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.navbar .editor-help ul {
+  margin: 0;
+  padding-left: 16px;
+}
+.navbar > .ui.message {
+  margin: 0;
+  border-radius: 0;
+}
+@media (max-width: 1000px) {
+  .navbar .ui.menu .item.editor-help {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .navbar .ui.menu .item {
+    padding: 4px;
+  }
+  .navbar > .ui.menu > .item:last-child {
+    display: none;
+  }
+  .navbar > .ui.menu > .ui.menu {
+    flex-basis: 100%;
+  }
+  .navbar > .ui.message {
+    font-size: 13px;
+    padding: 10px 28px 10px 12px;
+  }
+}
+@media (max-width: 700px) {
+  .navbar > .ui.message .content p {
+    display: none;
+  }
+  .navbar > .ui.message .header {
+    margin: 0;
+  }
+  .navbar .ui.secondary.menu {
+    justify-content: space-between;
+  }
+  .navbar .ui.secondary.menu .item {
+    margin: 0;
+  }
+}
+@media (max-width: 700px) {
+  .navbar > .ui.menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .navbar > .ui.menu > .ui.menu {
+    display: contents;
+  }
+  .navbar .ui.menu .item {
+    min-width: 0;
+  }
+  .navbar button {
+    font-size: 12px;
+    padding: 4px;
+  }
 }

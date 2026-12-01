@@ -24,7 +24,7 @@ class Editor extends Component {
   render() {
     const { download } = this.props;
     return (
-      <div>
+      <div className="editor">
         <UniformPanel />
         <Scene>
           <CameraControl>

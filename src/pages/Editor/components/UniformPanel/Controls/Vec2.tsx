@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import PropTypes from 'prop-types';
 import { Input } from 'semantic-ui-react';
 import './Vec2.css';
 
@@ -9,24 +8,12 @@ interface IProps {
   onChange: (value: Array<number>) => void;
 }
 
-interface IState {
-  values: Array<number>;
-}
-
-class Vec2 extends Component<IProps, IState> {
-  static propTypes = {
-    label: PropTypes.string,
-    value: PropTypes.array,
-    onChange: PropTypes.func
-  };
-  state = {
-    values: this.props.value
-  };
-  handleChange(value1: number | null, value2: number | null) {
-    const values = [
-      value1 || this.state.values[0],
-      value2 || this.state.values[1]
-    ];
+class Vec2 extends Component<IProps> {
+  handleChange(index: number, next: number) {
+    if (!Number.isFinite(next)) return;
+    const values = this.props.value.map((value, i) =>
+      i === index ? next : value
+    );
     this.props.onChange(values);
   }
   render() {
@@ -36,16 +23,16 @@ class Vec2 extends Component<IProps, IState> {
       <div className="uniform-control__vec2">
         <strong>{label}</strong>
         <div>
-          <Input
-            type="number"
-            value={value[0]}
-            onChange={e => this.handleChange(parseInt(e.target.value), null)}
-          />
-          <Input
-            type="number"
-            value={value[1]}
-            onChange={e => this.handleChange(null, parseInt(e.target.value))}
-          />
+          {value.map((coordinate, index) => (
+            <Input
+              key={index}
+              type="number"
+              step="any"
+              aria-label={`${label} ${['X', 'Y', 'Z'][index]}`}
+              value={coordinate}
+              onChange={e => this.handleChange(index, Number(e.target.value))}
+            />
+          ))}
         </div>
       </div>
     );

@@ -3,7 +3,6 @@ import { Segment, Tab } from 'semantic-ui-react';
 import UniformPane from './UniformPane';
 import withScene from '../../hocs/withScene';
 import configurations from '../../configurations.json';
-import './react-precision-slider.css';
 import './UniformPanel.css';
 
 class UniformPanel extends Component {

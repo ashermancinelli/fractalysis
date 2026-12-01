@@ -1,17 +1,10 @@
 import PropTypes from 'prop-types';
 import React, { Component } from 'react';
-import Slider from 'react-precision-slider';
 import Vec2 from './Controls/Vec2';
 import { Checkbox } from 'semantic-ui-react';
 import { getUniformType, getInputTypeForUniform } from '../../utils/uniforms';
 import { floatToHex, hexToFloat } from '../../../../utils/colors';
 import './UniformControl.css';
-
-const SLIDER_ICONS = {
-  main: '▲',
-  secondary: '▽',
-  reset: '↺'
-};
 
 class UniformControl extends Component {
   static propTypes = {
@@ -34,15 +27,44 @@ class UniformControl extends Component {
     let type = inputType || getInputTypeForUniform(uniformType);
 
     if (type === 'range') {
+      const { min = 0, max = 10, step = 0.1 } = rest;
       return (
-        <div>
-          <Slider
-            value={value}
-            label={label}
-            onChange={v => onChange(v)}
-            icons={SLIDER_ICONS}
-            {...rest}
-          />
+        <div className="uniform-control__slider">
+          <label>
+            <span>{label}</span>
+            <input
+              type="number"
+              aria-label={label}
+              value={value}
+              min={min}
+              max={max}
+              step={step}
+              onChange={e => {
+                const next = e.target.valueAsNumber;
+                if (Number.isFinite(next))
+                  onChange(Math.min(max, Math.max(min, next)));
+              }}
+            />
+          </label>
+          <div className="uniform-control__range">
+            <input
+              type="range"
+              aria-label={`${label} slider`}
+              value={value}
+              min={min}
+              max={max}
+              step={step}
+              onChange={e => onChange(Number(e.target.value))}
+            />
+            <button
+              type="button"
+              aria-label={`Reset ${label}`}
+              title={`Reset ${label}`}
+              onClick={() => onChange(defaultValue)}
+            >
+              ↺
+            </button>
+          </div>
         </div>
       );
     }
@@ -71,7 +93,10 @@ class UniformControl extends Component {
       );
     }
 
-    if (uniformType === 'vec2') {
+    if (
+      uniformType === 'vec2' ||
+      (Array.isArray(value) && value.length === 3)
+    ) {
       return <Vec2 label={label} value={value} onChange={onChange} />;
     }
 

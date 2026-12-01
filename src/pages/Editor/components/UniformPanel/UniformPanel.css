@@ -1,15 +1,37 @@
 .panel {
-  padding-top: 1em;
-  padding-bottom: 1em;
-  z-index: 10;
-  position: absolute;
-  top: 140px;
-  right: 20px;
-
+  grid-column: 2;
+  grid-row: 1;
+  padding: 16px;
+  overflow-y: auto;
+  min-height: 0;
+  min-width: 0;
   text-align: left;
-  width: 300px;
+  background: #f4f6f8;
 }
-
+.panel > .ui.segment {
+  margin: 0;
+}
+.panel .ui.tabular.menu {
+  display: flex;
+}
+.panel .ui.tabular.menu .item {
+  flex: 1;
+  justify-content: center;
+  padding: 12px 8px;
+}
 .panel-tab > div {
-  margin: 5px 0;
+  margin: 12px 0;
+}
+.panel-tab > div:first-child {
+  margin-top: 0;
+}
+.panel-tab > div:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 700px) {
+  .panel {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 12px;
+  }
 }

@@ -7,20 +7,42 @@ class Scene extends Component {
     children: PropTypes.node.isRequired
   };
 
+  state = { width: 1, height: 1 };
+  sceneRef = React.createRef();
+
+  componentDidMount() {
+    this.observer = new ResizeObserver(entries => {
+      const { width, height } = entries[0].contentRect;
+      this.setState({
+        width: Math.max(1, Math.floor(width)),
+        height: Math.max(1, Math.floor(height))
+      });
+    });
+    this.observer.observe(this.sceneRef.current);
+  }
+
+  componentWillUnmount() {
+    this.observer.disconnect();
+  }
+
   render() {
     const { children, shader, uniforms } = this.props;
 
     // Pass the props to children and render
     const childProps = {
-      width: window.innerWidth,
-      height: window.innerHeight,
+      width: this.state.width,
+      height: this.state.height,
       shader,
       uniforms
     };
     const childrenWithProps = React.Children.map(children, child =>
       React.cloneElement(child, childProps)
     );
-    return <div>{childrenWithProps}</div>;
+    return (
+      <div className="scene" ref={this.sceneRef}>
+        {childrenWithProps}
+      </div>
+    );
   }
 }
 

@@ -1,3 +1,14 @@
-.uniform-control__vec2 input {
-  width: 8em;
+.uniform-control__vec2 > div {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.uniform-control__vec2 .ui.input {
+  flex: 1;
+  min-width: 0;
+}
+.uniform-control__vec2 .ui.input input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
 }

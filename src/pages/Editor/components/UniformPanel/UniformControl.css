@@ -1,23 +1,46 @@
 .uniform-control__slider {
-  padding-bottom: 0.5em;
+  padding-bottom: 8px;
   border-bottom: 1px solid #ddd;
 }
-
+.uniform-control__slider label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.uniform-control__slider input[type='number'] {
+  width: 88px;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid #cbd2d9;
+  border-radius: 4px;
+}
+.uniform-control__range {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.uniform-control__range input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  accent-color: #2185d0;
+}
+.uniform-control__range button {
+  width: 32px;
+  height: 32px;
+  background: #f4f6f8;
+  border: 1px solid #cbd2d9;
+  border-radius: 4px;
+  cursor: pointer;
+}
 .uniform-control__color {
-  padding: 0em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 .uniform-control__color input {
   padding: 0;
-  margin: 4px;
-}
-
-.uniform-control__checkbox {
-  padding: 0.5em 0em;
-}
-.uniform-control__checkbox strong {
-  padding-right: 1em;
-}
-
-.uniform-control {
-  color: #ddd;
+  width: 44px;
+  height: 32px;
 }
