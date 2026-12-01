@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Node, Shaders, ShadersSheet } from 'gl-react';
+import { Node, Shaders, ShadersSheet, Uniform } from 'gl-react';
 import { Surface } from 'gl-react-dom';
 import Loader from '../Loader/Loader';
 
@@ -103,7 +103,9 @@ class Fractal extends Component<IProps, IState> {
     // Append some constants to the uniforms
     const qlty = Math.min(Math.max(quality, 1), 5);
     const uniformValues = Object.assign({}, uniforms, {
-      size: [width, height],
+      // gl_FragCoord uses framebuffer pixels, which differ from CSS pixels on
+      // high-DPI displays. Resolve the size from the actual render target.
+      size: Uniform.Resolution,
       outputSize: [width / qlty, height / qlty]
     });
 
